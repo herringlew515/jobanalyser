@@ -1,0 +1,67 @@
+# .cursorignore文件用于指定Cursor应忽略的文件和目录
+# 这可以提高Cursor的性能并避免索引不必要的文件
+
+# 依赖目录 - 通常包含大量文件且与代码分析无关
+node_modules/   # Node.js依赖包
+venv/           # Python虚拟环境
+env/            # 另一种Python虚拟环境命名
+.venv/          # 更多Python虚拟环境变体
+.env/           # 环境配置
+__pycache__/    # Python编译缓存
+.pytest_cache/  # Python测试缓存
+.coverage       # 测试覆盖率数据
+htmlcov/        # HTML格式的覆盖率报告
+
+# 构建输出 - 编译或打包生成的文件
+dist/           # 分发文件目录
+build/          # 构建输出目录
+*.egg-info/     # Python包元数据
+*.egg/          # Python打包格式
+
+# IDE和编辑器文件夹 - 特定于开发环境的配置
+.idea/          # JetBrains IDE配置(IntelliJ, PyCharm等)
+.vscode/        # Visual Studio Code配置
+*.swp           # Vim临时文件
+*.swo           # Vim临时文件(另一种格式)
+*~              # 许多编辑器使用的备份文件
+
+# 操作系统文件 - 系统生成的元数据文件
+.DS_Store       # macOS目录元数据
+Thumbs.db       # Windows缩略图缓存
+
+# 大型二进制文件 - 不应被索引的大文件
+*.zip           # 压缩文件
+*.tar.gz        # 压缩存档
+*.rar           # RAR压缩文件
+*.7z            # 7-Zip压缩文件
+*.iso           # 光盘映像
+*.bin           # 二进制文件
+*.exe           # Windows可执行文件
+*.dll           # Windows动态链接库
+*.so            # Unix共享对象库
+*.dylib         # macOS动态库
+
+# 日志文件 - 包含运行时信息但不是源代码
+logs/           # 日志目录
+*.log           # 日志文件
+npm-debug.log*  # npm调试日志
+yarn-debug.log* # Yarn调试日志
+yarn-error.log* # Yarn错误日志
+
+# 数据库文件 - 通常较大且不需要索引
+*.sqlite3       # SQLite数据库
+*.db            # 通用数据库文件
+
+# 环境和密钥文件 - 通常包含敏感信息
+.env            # 环境变量
+.env.local      # 本地环境变量
+.env.development.local # 开发环境变量
+.env.test.local # 测试环境变量
+.env.production.local # 生产环境变量
+secrets.json    # 密钥配置
+
+# 运行时数据 - 程序运行时生成的临时数据
+pids/           # 进程ID目录
+*.pid           # 进程ID文件
+*.seed          # 随机种子
+*.pid.lock      # 进程锁文件 

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Neon Admin Panel">
+	<meta name="author" content="">
+
+	<title>数据总览</title>
+
+
+	<link rel="stylesheet" href="/static/css/jquery-ui-1.10.3.custom.min.css">
+	<link rel="stylesheet" href="/static/css/entypo.css">
+	<link rel="stylesheet" href="/static/css/css.css">
+	<link rel="stylesheet" href="/static/css/bootstrap.css">
+	<link rel="stylesheet" href="/static/css/neon-core.css">
+	<link rel="stylesheet" href="/static/css/neon-theme.css">
+	<link rel="stylesheet" href="/static/css/neon-forms.css">
+	<link rel="stylesheet" href="/static/css/custom.css">
+
+	<script src="/static/js/jquery-1.11.0.min.js"></script>
+
+<style>
+    .member-entry,
+    .member-entry a,
+    .member-entry code,
+    .member-entry .info-list {
+        font-size: 16px;
+        color: black;
+    }
+
+    .member-entry h4 a {
+        color: black;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .member-entry .btn {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .search-bar .form-control,
+    .search-bar .btn {
+        font-size: 16px;
+        color: black;
+    }
+
+    .pagination a,
+    .pagination li.active a {
+        font-size: 16px;
+        color: black;
+    }
+</style>
+</head>
+<body class="page-body  page-left-in" data-url="http://neon.dev">
+
+<div class="page-container"><!-- add class "sidebar-collapsed" to close sidebar by default, "chat-visible" to make chat appear always -->
+
+	<div class="sidebar-menu">
+
+
+		<header class="logo-env">
+
+			<div class="logo">
+				<a href="index.html">
+                    <h3 style="color:#fff;font-weight:bold;margin-top: 5px;margin-left:-10px">多源招聘数据可视化分析</h3>
+				</a>
+			</div>
+
+
+		</header>
+
+				<div class="sidebar-user-info">
+
+			<div class="sui-normal">
+				<a href="#" class="user-link">
+                    <img style ="width:95%;border-radius:50%" src="/media/{{ userInfo.avatar }}" width="120" alt="">
+					<span style="text-align: center;padding-top:209px">欢迎回来,</span>
+					<strong style="text-align: center;margin-top: 5px">{{ userInfo.username }}</strong>
+				</a>
+			</div>
+
+			<div class="sui-hover inline-links animate-in"><!-- You can remove "inline-links" class to make links appear vertically, class "animate-in" will make A elements animateable when click on user profile -->
+				<a href="#">
+					<i class="entypo-pencil"></i>
+					New Page
+				</a>
+
+				<a href="mailbox.html">
+					<i class="entypo-mail"></i>
+					Inbox
+				</a>
+
+				<a href="extra-lockscreen.html">
+					<i class="entypo-lock"></i>
+					Log Off
+				</a>
+
+				<span class="close-sui-popup">&times;</span><!-- this is mandatory -->			</div>
+		</div>
+
+
+
+
+		<ul id="main-menu" class="">
+			<!-- add class "multiple-expanded" to allow multiple submenus to open -->
+			<!-- class "auto-inherit-active-class" will automatically add "active" class for parent elements who are marked already with class "active" -->
+			<!-- Search Bar -->
+			<li class="opened active">
+				<a href="/myapp/home">
+					<i class="entypo-gauge"></i>
+					<span>首页</span>
+				</a>
+			</li>
+			<li>
+				<a href="#">
+					<i class="entypo-layout"></i>
+					<span>个人中心</span>
+				</a>
+				<ul>
+					<li>
+						<a href="/myapp/selfInfo">
+							<span>个人信息</span>
+						</a>
+					</li>
+					<li>
+						<a href="/myapp/changePassword">
+							<span>修改密码</span>
+						</a>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a href="#">
+					<i class="entypo-layout"></i>
+					<span>数据统计</span>
+				</a>
+				<ul>
+					<li>
+						<a href="/myapp/tableData">
+							<span>数据总览</span>
+						</a>
+					</li>
+					<li>
+						<a href="/myapp/historyTableData">
+							<span>历史查阅</span>
+						</a>
+					</li>
+				</ul>
+			</li>
+			<li>
+                <a href="mailbox.html">
+                    <i class="entypo-chart-bar"></i>
+                    <span>可视化图表</span>
+                </a>
+                <ul>
+                    <li>
+                        <a href="/myapp/salaryChar">
+                            <i class="entypo-inbox"></i>
+                            <span>薪资情况</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/myapp/company">
+                            <i class="entypo-attach"></i>
+                            <span>企业情况</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/myapp/educational">
+                            <i class="entypo-book-open"></i>
+                            <span>学历分布</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/myapp/companyStatus">
+                            <i class="entypo-network"></i>
+                            <span>企业融资</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="mailbox.html">
+                    <i class="entypo-chart-bar"></i>
+                    <span>预测分析</span>
+                </a>
+                <ul>
+                    <li>
+                        <a href="/myapp/salaryPredict">
+                            <i class="entypo-inbox"></i>
+                            <span>薪资预测</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/myapp/jobTrendPredict">
+                            <i class="entypo-inbox"></i>
+                            <span>岗位趋势预测</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+		</ul>
+
+	</div>
+	<div class="main-content">
+
+    <div class="row" style="display: flex">
+        <div style="margin-left: auto" class="col-md-6 col-sm-4 clearfix hidden-xs">
+
+                <ul class="list-inline links-list pull-right">
+
+
+                    <li class="sep"></li>
+
+                    <li>
+                        <a href="/myapp/logOut">
+                            退出登录<i class="entypo-logout right"></i>
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+    </div>
+    <hr>
+    <ol class="breadcrumb bc-3">
+            <li>
+                <a href="#"><i class="entypo-home"></i>数据统计</a>
+            </li>
+            <li class="active">
+                <strong>
+                    数据总览
+                </strong>
+
+            </li>
+        </ol>
+    <h2>历史记录</h2>
+    <br>
+    <div class="row">
+            <div class="col-md-12">
+                {% for i in historyData %}
+
+                    <div class="member-entry">
+
+                        <a href="{{ i.job.companyUrl }}" class="member-img">
+                            <img src="{{ i.job.companyAvatar }}" class="img-rounded">
+                            <i class="entypo-forward"></i>
+                        </a>
+
+                        <div class="member-details">
+                            <h4>
+                                <a href="#" style="font-weight: bold">{{ i.job.companyTitle }}</a>
+                            </h4>
+
+                            <!-- Details with Icons -->
+                            <div class="row info-list">
+
+                                <div class="col-sm-4">
+                                    <i class="entypo-briefcase"></i>
+                                    <a class="text-info" href="{{ i.job.detailUrl }}">{{ i.job.title }}</a>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <i class="entypo-star"></i>
+                                    <a class="text-danger" href="#">
+                                        {% if i.job.practice == 0 %}
+                                            {{ i.job.salary }}K/月
+                                            {% if i.job.salaryMonth != '0' %}
+                                                ·{{ i.job.salaryMonth }}薪
+                                            {% endif %}
+                                        {% else %}
+                                            {{ i.job.salary }}元/天
+                                        {% endif %}
+                                    </a>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <i class="entypo-facebook"></i>
+                                    <a href="#">
+                                        {{ i.job.workExperience }}|{{ i.job.educational }}|{{ i.job.type }}
+                                    </a>
+                                </div>
+
+                                <div class="clear"></div>
+
+                                <div class="col-sm-4">
+                                    <i class="entypo-location"></i>
+                                    <a href="#">{{ i.job.address }}</a>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <i class="entypo-mail"></i>
+                                    <a href="#">{{ i.job.hrWork }} -> {{ i.job.hrName }}</a>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <i class="entypo-linkedin"></i>
+                                    <a href="#">{{ i.job.companyStatus }}|{{ i.job.companyPeople }}人</a>
+                                </div>
+                                <div class="col-sm-6">
+                                    {% for i in i.job.workTag %}
+                                        {% if i != '' %}
+                                            <code>{{ i }}</code>
+                                        {% endif %}
+                                    {% endfor %}
+
+
+                                </div>
+                                <div class="col-sm-4">
+                                    {% if i.job.companyTags != '无' %}
+                                        {% for i in i.job.companyTags %}
+                                            {% if i != '' %}
+                                                <code style="margin-bottom:3px;display: inline-block">{{ i }}</code>
+                                            {% endif %}
+                                        {% endfor %}
+                                    {% endif %}
+
+                                </div>
+                                <div class="col-md-2">
+                                    <a href="/myapp/removeHistory/{{ i.id }}" type="button" class="btn btn-danger" style="margin-bottom: 5px; font-size: 20px; padding: 10px 16px; font-weight: bold; color: white;">删除历史</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="row" style="display: flex;justify-content: center;">
+                <ul class="pagination">
+                    {% if c_page.has_previous %}
+                        <li><a href="/myapp/tableData?page={{ c_page.previous_page_number }}"><i
+                                class="entypo-left-open-mini"></i> </a></li>
+                    {% endif %}
+                    {% for i in page_range %}
+                        {% if i == c_page.number %}
+                            <li class="active"><a href="/myapp/tableData?page={{ i }}">{{ i }}</a></li>
+                        {% else %}
+                            <li><a href="/myapp/tableData?page={{ i }}">{{ i }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                    {% if c_page.has_next %}
+                        <li><a href="/myapp/tableData?page={{ c_page.next_page_number }}"><i
+                                class="entypo-left-open-mini"></i> </a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    <footer class="main">
+
+
+	Copyright &copy; 2025.大学生招聘数据可视化分析.
+
+</footer>	</div>
+</div>
+
+
+
+	<link rel="stylesheet" href="/static/css/jquery-jvectormap-1.2.2.css">
+	<link rel="stylesheet" href="/static/css/rickshaw.min.css">
+	<link rel="stylesheet" href="/static/css/datatables.responsive.css">
+	<link rel="stylesheet" href="/static/css/select2-bootstrap.css">
+	<link rel="stylesheet" href="/static/css/select2.css">
+	<!-- Bottom Scripts -->
+	<script src="/static/js/main-gsap.js"></script>
+	<script src="/static/js/jquery-ui-1.10.3.minimal.min.js"></script>
+	<script src="/static/js/bootstrap.js"></script>
+	<script src="/static/js/joinable.js"></script>
+	<script src="/static/js/resizeable.js"></script>
+	<script src="/static/js/neon-api.js"></script>
+	<script src="/static/js/jquery-jvectormap-1.2.2.min.js"></script>
+	<script src="/static/js/jquery-jvectormap-europe-merc-en.js"></script>
+	<script src="/static/js/jquery-jvectormap-world-mill-en.js"></script>
+	<script src="/static/js/jquery.sparkline.min.js"></script>
+	<script src="/static/js/d3.v3.js"></script>
+	<script src="/static/js/rickshaw.min.js"></script>
+	<script src="/static/js/neon-chat.js"></script>
+	<script src="/static/js/neon-custom.js"></script>
+	<script src="/static/js/neon-demo.js"></script>
+<script src="/static/js/echarts.js"></script>
+	<script src="/static/js/jquery.dataTables.min.js"></script>
+	<script src="/static/js/TableTools.min.js"></script>
+	<script src="/static/js/dataTables.bootstrap.js"></script>
+	<script src="/static/js/jquery.dataTables.columnFilter.js"></script>
+	<script src="/static/js/lodash.min.js"></script>
+	<script src="/static/js/datatables.responsive.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.0.0/dist/echarts.min.js"></script>
+</div>
+</body>
+</html>

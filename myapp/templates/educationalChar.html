@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Neon Admin Panel">
+	<meta name="author" content="">
+
+	<title>企业情况</title>
+
+
+	<link rel="stylesheet" href="/static/css/jquery-ui-1.10.3.custom.min.css">
+	<link rel="stylesheet" href="/static/css/entypo.css">
+	<link rel="stylesheet" href="/static/css/css.css">
+	<link rel="stylesheet" href="/static/css/bootstrap.css">
+	<link rel="stylesheet" href="/static/css/neon-core.css">
+	<link rel="stylesheet" href="/static/css/neon-theme.css">
+	<link rel="stylesheet" href="/static/css/neon-forms.css">
+	<link rel="stylesheet" href="/static/css/custom.css">
+
+	<script src="/static/js/jquery-1.11.0.min.js"></script>
+
+
+</head>
+<body class="page-body  page-left-in" data-url="http://neon.dev">
+
+<div class="page-container"><!-- add class "sidebar-collapsed" to close sidebar by default, "chat-visible" to make chat appear always -->
+
+	<div class="sidebar-menu">
+
+
+		<header class="logo-env">
+
+			<div class="logo">
+				<a href="index.html">
+                    <h3 style="color:#fff;font-weight:bold;margin-top: 5px;margin-left:-10px">多源招聘数据可视化分析</h3>
+				</a>
+			</div>
+
+
+		</header>
+
+				<div class="sidebar-user-info">
+
+			<div class="sui-normal">
+				<a href="#" class="user-link">
+                    <img style ="width:95%;border-radius:50%" src="/media/{{ userInfo.avatar }}" width="120" alt="">
+					<span style="text-align: center;padding-top:209px">欢迎回来,</span>
+					<strong style="text-align: center;margin-top: 5px">{{ userInfo.username }}</strong>
+				</a>
+			</div>
+
+			<div class="sui-hover inline-links animate-in"><!-- You can remove "inline-links" class to make links appear vertically, class "animate-in" will make A elements animateable when click on user profile -->
+				<a href="#">
+					<i class="entypo-pencil"></i>
+					New Page
+				</a>
+
+				<a href="mailbox.html">
+					<i class="entypo-mail"></i>
+					Inbox
+				</a>
+
+				<a href="extra-lockscreen.html">
+					<i class="entypo-lock"></i>
+					Log Off
+				</a>
+
+				<span class="close-sui-popup">&times;</span><!-- this is mandatory -->			</div>
+		</div>
+
+
+
+
+		<ul id="main-menu" class="">
+			<!-- add class "multiple-expanded" to allow multiple submenus to open -->
+			<!-- class "auto-inherit-active-class" will automatically add "active" class for parent elements who are marked already with class "active" -->
+			<!-- Search Bar -->
+			<li class="opened active">
+				<a href="/myapp/home">
+					<i class="entypo-gauge"></i>
+					<span>首页</span>
+				</a>
+			</li>
+			<li>
+				<a href="#">
+					<i class="entypo-layout"></i>
+					<span>个人中心</span>
+				</a>
+				<ul>
+					<li>
+						<a href="/myapp/selfInfo">
+							<span>个人信息</span>
+						</a>
+					</li>
+					<li>
+						<a href="/myapp/changePassword">
+							<span>修改密码</span>
+						</a>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a href="#">
+					<i class="entypo-layout"></i>
+					<span>数据统计</span>
+				</a>
+				<ul>
+					<li>
+						<a href="/myapp/tableData">
+							<span>数据总览</span>
+						</a>
+					</li>
+					<li>
+						<a href="/myapp/historyTableData">
+							<span>历史查阅</span>
+						</a>
+					</li>
+				</ul>
+			</li>
+			<li>
+                <a href="mailbox.html">
+                    <i class="entypo-chart-bar"></i>
+                    <span>可视化图表</span>
+                </a>
+                <ul>
+                    <li>
+                        <a href="/myapp/salaryChar">
+                            <i class="entypo-inbox"></i>
+                            <span>薪资情况</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/myapp/company">
+                            <i class="entypo-attach"></i>
+                            <span>企业情况</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/myapp/educational">
+                            <i class="entypo-book-open"></i>
+                            <span>学历分布</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/myapp/companyStatus">
+                            <i class="entypo-network"></i>
+                            <span>企业融资</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="mailbox.html">
+                    <i class="entypo-chart-bar"></i>
+                    <span>预测分析</span>
+                </a>
+                <ul>
+                    <li>
+                        <a href="/myapp/salaryPredict">
+                            <i class="entypo-inbox"></i>
+                            <span>薪资预测</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/myapp/jobTrendPredict">
+                            <i class="entypo-inbox"></i>
+                            <span>岗位趋势预测</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+		</ul>
+
+	</div>
+	<div class="main-content">
+
+     <div class="row" style="display: flex">
+            <div style="margin-left: auto" class="col-md-6 col-sm-4 clearfix hidden-xs">
+
+                <ul class="list-inline links-list pull-right">
+
+
+                    <li class="sep"></li>
+
+                    <li>
+                        <a href="/myapp/logOut">
+                            退出登录<i class="entypo-logout right"></i>
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+        <hr>
+        <ol class="breadcrumb bc-3">
+            <li>
+                <a href="#"><i class="entypo-home"></i>可视化图表</a>
+            </li>
+            <li class="active">
+                <strong>
+                    学历情况
+                </strong>
+
+            </li>
+        </ol>
+        <h2>学历分布</h2>
+        <br>
+        <div class="row">
+            <div class="col-md-12">
+                <!-- panel head -->
+                    <div class="panel-heading">
+                        <div class="panel-title" style="color: black;font-size: 20px">选择学历和职位类型</div>
+
+                        <div class="panel-options">
+                            <a href="#sample-modal" data-toggle="modal" data-target="#sample-modal-dialog-1" class="bg"><i
+                                    class="entypo-cog"></i></a>
+                            <a href="#" data-rel="collapse"><i class="entypo-down-open"></i></a>
+                            <a href="#" data-rel="reload"><i class="entypo-arrows-ccw"></i></a>
+                        </div>
+                    </div>
+                <!-- panel body -->
+                    <div class="panel-body">
+                        <form action="/myapp/educational" method="GET">
+                            <div class="col-md-4">
+                                <select name="educational" class="form-control" style="color: black; font-size: 18px; height: 45px; padding: 6px 12px;">
+                                    {% if defaultEducation == '学历不限' %}
+                                        <option selected value="学历不限">学历不限</option>
+                                    {% else %}
+                                        <option value="学历不限">学历不限</option>
+                                    {% endif %}
+                                    {% for i in educations %}
+                                        {% if i == defaultEducation %}
+                                            <option selected value="{{ i }}">{{ i }}</option>
+                                        {% else %}
+                                            <option value="{{ i }}">{{ i }}</option>
+                                        {% endif %}
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <select name="type" class="form-control" style="color: black; font-size: 18px; height: 45px; padding: 6px 12px;">
+                                    {% if type == 'all' %}
+                                        <option selected value="all">全部职位</option>
+                                    {% else %}
+                                        <option value="all">全部职位</option>
+                                    {% endif %}
+                                    {% for i in typeList %}
+                                        {% if i == type %}
+                                            <option selected value="{{ i }}">{{ i }}</option>
+                                        {% else %}
+                                            <option value="{{ i }}">{{ i }}</option>
+                                        {% endif %}
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-info" style="font-size: 20px">提交</button>
+                            </div>
+                        </form>
+                    </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="panel panel-warning" data-collapsed="0">
+                    <div class="panel-heading">
+                        <div class="panel-title" style="color: black;font-size: 20px">薪资水平</div>
+                        <div class="panel-options">
+                            <a href="#sample-modal" data-toggle="modal" data-target="#sample-modal-dialog-1" class="bg"><i
+                                    class="entypo-cog"></i></a>
+                            <a href="#" data-rel="collapse"><i class="entypo-down-open"></i></a>
+                            <a href="#" data-rel="reload"><i class="entypo-arrows-ccw"></i></a>
+                            <a href="#" data-rel="close"><i class="entypo-cancel"></i></a>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div id="main" style="width:100%;height: 480px"></div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="panel panel-warning panel-shadow" data-collapsed="0">
+                    <div class="panel-heading">
+                        <div class="panel-title" style="color: black;font-size: 20px">学历人数</div>
+                        <div class="panel-options">
+                            <a href="#sample-modal" data-toggle="modal" data-target="#sample-modal-dialog-3" class="bg"><i
+                                    class="entypo-cog"></i></a>
+                            <a href="#" data-rel="collapse"><i class="entypo-down-open"></i></a>
+                            <a href="#" data-rel="reload"><i class="entypo-arrows-ccw"></i></a>
+                        </div>
+                    </div>
+                    <div class="panel-body" style="text-align: center">
+                        <div id="mainTwo" style="width: 100%;height: 480px"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+<footer class="main">
+
+
+	Copyright &copy; 2025.多源招聘数据可视化分析软件.
+
+</footer>	</div>
+
+
+
+	<link rel="stylesheet" href="/static/css/jquery-jvectormap-1.2.2.css">
+	<link rel="stylesheet" href="/static/css/rickshaw.min.css">
+	<link rel="stylesheet" href="/static/css/datatables.responsive.css">
+	<link rel="stylesheet" href="/static/css/select2-bootstrap.css">
+	<link rel="stylesheet" href="/static/css/select2.css">
+	<!-- Bottom Scripts -->
+	<script src="/static/js/main-gsap.js"></script>
+	<script src="/static/js/jquery-ui-1.10.3.minimal.min.js"></script>
+	<script src="/static/js/bootstrap.js"></script>
+	<script src="/static/js/joinable.js"></script>
+	<script src="/static/js/resizeable.js"></script>
+	<script src="/static/js/neon-api.js"></script>
+	<script src="/static/js/jquery-jvectormap-1.2.2.min.js"></script>
+	<script src="/static/js/jquery-jvectormap-europe-merc-en.js"></script>
+	<script src="/static/js/jquery-jvectormap-world-mill-en.js"></script>
+	<script src="/static/js/jquery.sparkline.min.js"></script>
+	<script src="/static/js/d3.v3.js"></script>
+	<script src="/static/js/rickshaw.min.js"></script>
+	<script src="/static/js/neon-chat.js"></script>
+	<script src="/static/js/neon-custom.js"></script>
+	<script src="/static/js/neon-demo.js"></script>
+<script src="/static/js/echarts.js"></script>
+	<script src="/static/js/jquery.dataTables.min.js"></script>
+	<script src="/static/js/TableTools.min.js"></script>
+	<script src="/static/js/dataTables.bootstrap.js"></script>
+	<script src="/static/js/jquery.dataTables.columnFilter.js"></script>
+	<script src="/static/js/lodash.min.js"></script>
+	<script src="/static/js/datatables.responsive.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.0.0/dist/echarts.min.js"></script>
+    <script>
+        var chartDom = document.getElementById('main');
+        var myChart = echarts.init(chartDom);
+        var option;
+
+        const colors = ['#5470C6', '#91CC75', '#EE6666'];
+        option = {
+            color: colors,
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'cross'
+                }
+            },
+            grid: {
+                right: '20%'
+            },
+            toolbox: {
+                feature: {
+                    dataView: { show: true, readOnly: false },
+                    restore: { show: true },
+                    saveAsImage: { show: true }
+                }
+            },
+            legend: {
+                data: ['薪资平均值', '人数'],
+                textStyle: {
+    fontSize: 16,      // 字体变大
+    color: '#000000'   // 可选：改为黑色
+  }
+            },
+            xAxis: [
+                {
+                    type: 'category',
+                    axisTick: {
+                        alignWithLabel: true
+                    },
+                    data: {{ workexperiences | safe }}
+                }
+            ],
+            yAxis: [
+                {
+                    type: 'value',
+                    name: '薪资平均值',
+                    position: 'right',
+                    alignTicks: true,
+                    axisLine: {
+                        show: true,
+                        lineStyle: {
+                            color: colors[0]
+                        }
+                    },
+                    axisLabel: {
+                        formatter: '{value} ￥'
+                    }
+                },
+                {
+                    type: 'value',
+                    name: '人数',
+                    position: 'left',
+                    alignTicks: true,
+
+                    axisLine: {
+                        show: true,
+                        lineStyle: {
+                            color: colors[1]
+                        }
+                    },
+                    axisLabel: {
+                        formatter: '{value} '
+                    }
+                }
+            ],
+            series: [
+                {
+                    name: '薪资平均值',
+                    type: 'bar',
+                    data: {{ chatDataCloumnOne }}
+                },
+                {
+                    name: '人数',
+                    type: 'bar',
+                    yAxisIndex: 1,
+                    data: {{ charDataColumnTwo }}
+                }
+            ]
+        };
+
+        option && myChart.setOption(option);
+
+    </script>
+<script>
+        // 等待DOM加载完成后再初始化图表
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            var chartDom = document.getElementById('mainTwo');
+            if (!chartDom) {
+                console.error('找不到图表容器元素');
+                return;
+            }
+
+            // 初始化echarts实例
+            var myChart = echarts.init(chartDom);
+
+            // 配置项
+            var option = {
+                // 图表主题色
+                color: ['#4e79a7', '#f28e2c', '#e15759', '#76b7b2', '#59a14f', '#edc949'],
+                
+                // 标题配置
+                title: {
+                    text: '学历人数分布图',
+                    textStyle: {
+                        fontSize: 16,
+                        fontWeight: 'bold'
+                    },
+                    left: 'center',
+                    top: 10
+                },
+
+                // 提示框配置  
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                        type: 'shadow'
+                    },
+                    textStyle: {
+                        fontSize: 12
+                    }
+                },
+
+                // 工具箱配置
+                toolbox: {
+                    right: '5%',
+                    feature: {
+                        dataView: {show: true, readOnly: false},
+                        magicType: {show: true, type: ['line', 'bar']},
+                        restore: {show: true},
+                        saveAsImage: {show: true}
+                    }
+                },
+
+                // 图例
+                legend: {
+                    top: 'bottom',
+                    textStyle: {
+    fontSize: 16,      // 字体变大
+    color: '#000000'   // 可选：改为黑色
+  }
+                },
+
+                // 布局配置
+                grid: {
+                    left: '3%',
+                    right: '4%', 
+                    bottom: '15%',
+                    top: '15%',
+                    containLabel: true
+                },
+
+                // X轴配置
+                xAxis: {
+                    type: 'value',
+                    boundaryGap: [0, 0.01],
+                    axisLine: {
+                        lineStyle: {
+                            color: '#999'
+                        }
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            type: 'dashed'
+                        }
+                    }
+                },
+
+                // Y轴配置 
+                yAxis: {
+                    type: 'category',
+                    data: {{ barDataRow|safe }},
+                    axisLine: {
+                        lineStyle: {
+                            color: '#999'
+                        }
+                    }
+                },
+
+                // 系列配置
+                series: [
+                    {
+                        name: '人数',
+                        type: 'bar',
+                        data: {{ barDataColumn|safe }},
+                        barWidth: '60%',
+                        // 标记点
+                        markPoint: {
+                            data: [
+                                {type: 'max', name: '最大值'},
+                                {type: 'min', name: '最小值'}
+                            ]
+                        },
+                        // 标记线
+                        markLine: {
+                            data: [{type: 'average', name: '平均值'}]
+                        },
+                        // 样式配置
+                        itemStyle: {
+                            normal: {
+                                // 渐变色
+                                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                    {offset: 0, color: '#ff9a9e'},
+                                    {offset: 0.5, color: '#fad0c4'},
+                                    {offset: 1, color: '#fad0c4'}
+                                ]),
+                                // 光影效果
+                                shadowColor: 'rgba(0, 0, 0, 0.1)',
+                                shadowBlur: 10
+                            }
+                        },
+                        // 标签配置
+                        label: {
+                            show: true,
+                            position: 'top',
+                            textStyle: {
+                                color: '#e15759'
+                            }
+                        }
+                    }
+                ]
+            };
+
+            // 使用配置项设置图表
+            try {
+                myChart.setOption(option);
+                console.log('图表渲染成功');
+            } catch(err) {
+                console.error('图表渲染失败:', err);
+            }
+
+            // 自适应大小
+            window.addEventListener('resize', function() {
+                myChart.resize();
+            });
+        });
+    </script>
+</div>
+</body>
+</html>

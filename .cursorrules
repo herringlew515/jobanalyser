@@ -1,0 +1,83 @@
+# .cursorrules文件用于自定义Cursor编辑器的行为和规则
+# 这可以提高开发效率并确保代码质量
+
+# 代码格式化规则
+[format]
+# 启用自动格式化
+auto_format = true
+# 保存时格式化
+format_on_save = true
+# 格式化工具配置
+use_prettier = true
+use_black = true
+# 缩进设置
+tab_size = 4
+use_spaces = true
+
+# 代码补全规则
+[completion]
+# 启用自动补全
+auto_complete = true
+# 补全触发字符数
+min_chars = 2
+# 使用AI辅助补全
+use_ai = true
+# 智能提示
+suggest_imports = true
+suggest_variables = true
+
+# 代码检查规则
+[lint]
+# 启用实时代码检查
+enable_linting = true
+# 使用的检查工具
+use_eslint = true
+use_pylint = true
+use_flake8 = true
+# 错误显示方式
+show_inline = true
+show_in_problems = true
+
+# 代码导航规则
+[navigation]
+# 启用跳转定义
+goto_definition = true
+# 查找引用
+find_references = true
+# 符号搜索
+symbol_search = true
+# 文件导航
+fuzzy_file_finder = true
+
+# 协作规则
+[collaboration]
+# 启用实时协作
+enable_collab = true
+# 显示光标位置
+show_cursors = true
+# 冲突解决策略
+conflict_resolution = "ask"
+
+# AI助手规则
+[ai_assistant]
+# 启用AI助手
+enable_ai = true
+# 代码评审
+code_review = true
+# 错误修复建议
+error_fix = true
+# 性能优化建议
+performance_tips = true
+# 安全检查
+security_scan = true
+
+# 自定义规则
+[custom]
+# Python项目规则
+python_virtual_env = "venv"
+# Web项目规则
+node_version = "18.x"
+# 数据库连接规则
+db_connection_timeout = 30
+# 日志规则
+log_level = "info" 
